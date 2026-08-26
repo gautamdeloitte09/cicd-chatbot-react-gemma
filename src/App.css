@@ -24,6 +24,8 @@
   letter-spacing: -0.01em;
 }
 
+.header__brand:hover .header__title { color: var(--accent); }
+
 .header__subtitle {
   margin: 2px 0 0;
   font-size: 13px;
@@ -57,11 +59,16 @@
 .msg--model { align-self: flex-start; }
 
 .msg__who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--muted);
 }
+
+.msg__avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
 
 .msg__bubble {
   background: var(--panel);

@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import ChatInput from './components/ChatInput';
 import ChatMessage from './components/ChatMessage';
 import { activeModel, askGemma } from './lib/gemma';
+import { defaultBranding, loadBranding, type Branding } from './lib/branding';
 import type { Message } from './types';
 import './App.css';
 
@@ -20,7 +21,19 @@ export default function App() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [branding, setBranding] = useState<Branding>(defaultBranding);
+  const [logoFailed, setLogoFailed] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    loadBranding().then(setBranding);
+  }, []);
+
+  useEffect(() => {
+    document.title = `${branding.organizationName} - ${branding.slogan}`;
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (favicon && branding.logo.favicon) favicon.href = branding.logo.favicon;
+  }, [branding]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -43,11 +56,18 @@ export default function App() {
   }
 
   return (
-    <div className="app">
+    <div className="app" style={{ '--accent': branding.colors.primary, '--user': branding.colors.secondary } as CSSProperties}>
       <header className="header">
         <div>
-          <h1 className="header__title">CIDBot</h1>
-          <p className="header__subtitle">A CI/CD assistant powered by {activeModel}</p>
+          <a className="header__brand" href={branding.website || undefined} target="_blank" rel="noreferrer">
+            {branding.logo.title && !logoFailed && (
+              <img className="header__logo" src={branding.logo.title} alt="" onError={() => setLogoFailed(true)} />
+            )}
+            <span>
+              <h1 className="header__title">{branding.organizationName}</h1>
+              <p className="header__subtitle">{branding.slogan} powered by {activeModel}</p>
+            </span>
+          </a>
         </div>
         {messages.length > 0 && (
           <button className="header__reset" onClick={() => { setMessages([]); setError(null); }}>
@@ -71,7 +91,7 @@ export default function App() {
         )}
 
         {messages.map((message) => (
-          <ChatMessage key={message.id} message={message} />
+          <ChatMessage key={message.id} message={message} branding={branding} />
         ))}
 
         {loading && (
