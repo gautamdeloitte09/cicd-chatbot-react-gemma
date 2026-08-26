@@ -81,7 +81,7 @@ export function parseBranding(value: unknown): Branding {
 
 export async function loadBranding(fetcher: typeof fetch = fetch): Promise<Branding> {
   try {
-    const response = await fetcher('/branding.json');
+    const response = await fetcher(`${import.meta.env.BASE_URL}branding.json`);
     if (!response.ok) throw new Error(`Branding request failed with status ${response.status}`);
     return parseBranding(await response.json());
   } catch {

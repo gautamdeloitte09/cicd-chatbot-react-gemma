@@ -28,4 +28,10 @@ describe('branding configuration', () => {
     expect(branding.colors.primary).toBe(defaultBranding.colors.primary);
     expect(branding.logo.title).toBe('');
   });
+
+  it('loads branding relative to the Vite deployment base path', async () => {
+    const fetcher = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
+    await loadBranding(fetcher);
+    expect(fetcher).toHaveBeenCalledWith('/branding.json');
+  });
 });
