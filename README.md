@@ -34,13 +34,22 @@ Get an API key at [aistudio.google.com/apikey](https://aistudio.google.com/apike
 | `VITE_GOOGLE_AI_API_KEY` | Google AI Studio key | *(required)* |
 | `VITE_GEMMA_MODEL` | Model id | `gemma-4-31b-it` |
 
-## ☁️ Deployment (added during class)
+## 🎨 Branding
 
-This repository intentionally ships **without** a CI/CD workflow — the pipeline is
-built live as a classroom demonstration.
+The app loads optional runtime branding from [`public/branding.json`](public/branding.json).
+It supports the organization name, website, slogan, primary and secondary colors,
+title logo, favicon, and chatbot avatar. If the file is unavailable or malformed,
+the app uses the built-in CIDBot defaults so the chat remains usable.
 
-When the workflow is added, it will build the app and publish it to GitHub Pages,
-reading the API key from a repository secret at build time:
+Logo and avatar URLs are external assets in the current configuration. Failed image
+loads are hidden rather than preventing the header or message thread from rendering.
+To use local assets, place them in `public/` and update the corresponding URLs in
+`public/branding.json`.
+
+## ☁️ Deployment
+
+The GitHub Actions workflow builds the app and publishes it to GitHub Pages. It
+reads the API key from a repository secret at deployment time:
 
 1. **Settings → Secrets and variables → Actions → New repository secret**
    Name: `VITE_GOOGLE_AI_API_KEY`, value: your key.
